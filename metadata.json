@@ -1,0 +1,6 @@
+{
+  "name": "AgroVision AI",
+  "description": "Smart Agriculture Plant Disease Detection platform built with Python, Streamlit, OpenCV, TensorFlow/Keras, SQLite, and Plotly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

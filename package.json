@@ -1,0 +1,8 @@
+{
+  "name": "agrovision-ai-python",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "python3 scripts/start_app.py #"
+  }
+}

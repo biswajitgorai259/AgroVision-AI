@@ -1,0 +1,36 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# SQLite database & user uploads
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/uploads/
+data/plantvillage/
+data/tfds/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Legacy / build folders
+node_modules/
+build/
+dist/
+coverage/

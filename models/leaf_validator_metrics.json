@@ -1,0 +1,25 @@
+{
+  "architecture": "MobileNetV2 Binary Classifier (Plant Leaf vs Non-Plant Leaf)",
+  "classes": [
+    "Non-Plant Leaf",
+    "Plant Leaf"
+  ],
+  "train_samples": 1216,
+  "val_samples": 304,
+  "epochs_completed": 5,
+  "val_accuracy": 0.9967,
+  "val_precision": 0.9935,
+  "val_recall": 1.0,
+  "val_f1": 0.9968,
+  "confusion_matrix": [
+    [
+      149,
+      1
+    ],
+    [
+      0,
+      154
+    ]
+  ],
+  "trained_at": "2026-11-29 07:07:36 UTC"
+}

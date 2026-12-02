@@ -1,0 +1,38 @@
+databases:
+  - name: agrovision-postgres-db
+    databaseName: agrovision
+    user: agrovision_user
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: agrovision-plant-disease-ai
+    runtime: python
+    plan: standard
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agrovision-postgres-db
+          property: connectionString
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: "gemini-4-hydrogen"
+      - key: TF_ENABLE_ONEDNN_OPTS
+        value: "0"
+      - key: TF_CPP_MIN_LOG_LEVEL
+        value: "3"
+      - key: OMP_NUM_THREADS
+        value: "2"
+      - key: AGROVISION_DATA_DIR
+        value: "/var/data"
+    disk:
+      name: agrovision-media-data
+      mountPath: /var/data
+      sizeGB: 1
